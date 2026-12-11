@@ -53,6 +53,12 @@ Built as the **Semester 1 Marine Robotics project** of the B.Tech in AI & Roboti
 | Power | 12 V battery |
 | Lighting | LED strip on the chassis |
 
+## 🧊 3D CAD model
+
+📦 [`cad/rov_base_and_enclosures.stl`](cad/rov_base_and_enclosures.stl): open it on GitHub to rotate and zoom the model in the built-in 3D viewer.
+
+The model contains the **3D-printed parts**: the base platform, the side and rear motor enclosures, and the propellers (about 35 × 33 × 10 cm). The outer cuboid **frame was built from hollow PVC pipes and elbow joints**, so it isn't part of the CAD file.
+
 ## 🔧 System architecture
 
 ```mermaid
@@ -90,6 +96,7 @@ $$u(t) = K_p e(t) + K_i \int_0^t e(\tau)\,d\tau + K_d \frac{de(t)}{dt}$$
 ```
 underwater-rov-marine-robotics/
 ├── firmware/rov_esp32s3/rov_esp32s3.ino   # web controller, sensors, thrusters
+├── cad/rov_base_and_enclosures.stl         # 3D-printed parts (PVC pipe frame not included)
 ├── docs/images/                           # CAD render and prototype photos
 └── README.md
 ```
