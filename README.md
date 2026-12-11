@@ -24,7 +24,7 @@ Built as the **Semester 1 Marine Robotics project** of the B.Tech in AI & Roboti
 ### 📄 Published research paper
 > S. Sawant, D. Sawant, R. Mhatre, D. Gohil, R. Henry, *"Design and Development of a 3D-Printed Educational Underwater ROV for Marine Robotics Learning,"* **International Journal of Innovative Research in Technology (IJIRT)**, Vol. 12, Issue 11, pp. 12964–12966, April 2026. ISSN 2349-6002. Paper ID 199168.
 
-📥 [Read the paper (PDF)](docs/Underwater_ROV_Paper_IJIRT_2026.pdf)
+📥 [Read the paper on IJIRT (PDF)](https://ijirt.org/publishedpaper/IJIRT199168_PAPER.pdf)
 
 ### 🏛️ Registered industrial design (Govt. of India)
 | Field | Detail |
@@ -55,7 +55,14 @@ Built as the **Semester 1 Marine Robotics project** of the B.Tech in AI & Roboti
 
 ## 🔧 System architecture
 
-<p align="center"><img src="docs/images/system_block_diagram.jpg" width="70%" alt="Block diagram" /></p>
+```mermaid
+flowchart LR
+    S["Sensors<br/>BMP280 · DHT11 · HC-SR04"] --> M["ESP32-S3<br/>(master)"]
+    W["Web controller<br/>(Wi-Fi dashboard)"] <--> M
+    C["ESP32-CAM<br/>live stream"] --> W
+    B["12 V battery"] --> D["2 × L298N<br/>motor drivers"]
+    M --> D --> T["4 × thrusters"]
+```
 
 - The **ESP32-S3** hosts a Wi-Fi web controller, reads the sensors and drives the thrusters through two L298N drivers.
 - The **ESP32-CAM** streams live underwater video.
@@ -63,12 +70,7 @@ Built as the **Semester 1 Marine Robotics project** of the B.Tech in AI & Roboti
 
 ## 🖥️ Web control dashboard
 
-<p align="center">
-  <img src="docs/images/web_dashboard.jpg" width="48%" alt="Web dashboard" />
-  <img src="docs/images/esp32cam_stream.jpg" width="40%" alt="ESP32-CAM stream" />
-</p>
-
-Live sensor graphs and Forward / Left / Right / Stop controls, served directly by the ESP32-S3.
+The ESP32-S3 serves a dark-themed dashboard straight from its own memory, with live sensor graphs and Forward / Left / Right / Stop controls, and a speed slider, so the ROV can be driven from any phone or laptop on the same Wi-Fi.
 
 ## 📊 Hydrodynamic model and control
 
@@ -88,9 +90,7 @@ $$u(t) = K_p e(t) + K_i \int_0^t e(\tau)\,d\tau + K_d \frac{de(t)}{dt}$$
 ```
 underwater-rov-marine-robotics/
 ├── firmware/rov_esp32s3/rov_esp32s3.ino   # web controller, sensors, thrusters
-├── docs/
-│   ├── Underwater_ROV_Paper_IJIRT_2026.pdf
-│   └── images/                            # CAD, prototype, diagram, dashboard
+├── docs/images/                           # CAD render and prototype photos
 └── README.md
 ```
 
