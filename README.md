@@ -12,10 +12,15 @@ A low-cost, modular underwater **Remotely Operated Vehicle (ROV)** with 3D-print
 Built as the **Semester 1 Marine Robotics project** of the B.Tech in AI & Robotics, Atlas SkillTech University, Mumbai (Sep – Dec 2025).
 
 <p align="center">
-  <img src="docs/images/rov_cad_render.jpg" width="45%" alt="CAD model" />
-  <img src="docs/images/rov_prototype_build.jpg" width="38%" alt="Fabricated prototype" />
+  <img src="docs/images/rov_prototype_build.jpg" width="80%" alt="Fabricated ROV prototype" />
 </p>
-<p align="center"><i>Left: CAD model · Right: fabricated prototype with electronics</i></p>
+<p align="center"><i>Fabricated prototype: PVC pipe frame, 3D-printed base, enclosures and propellers, with ESP32-S3 electronics on top</i></p>
+
+<p align="center">
+  <img src="docs/images/rov_cad_render.jpg" width="48%" alt="CAD model with frame" />
+  <img src="docs/images/rov_cad_base_render.jpg" width="48%" alt="CAD model of base and thrusters" />
+</p>
+<p align="center"><i>CAD: full assembly with frame (left) and the 3D-printed base with four thrusters (right)</i></p>
 
 ---
 
@@ -52,12 +57,6 @@ Built as the **Semester 1 Marine Robotics project** of the B.Tech in AI & Roboti
 | Drivers | 2 × L298N |
 | Power | 12 V battery |
 | Lighting | LED strip on the chassis |
-
-## 🧊 3D CAD model
-
-📦 [`cad/rov_base_and_enclosures.stl`](cad/rov_base_and_enclosures.stl): open it on GitHub to rotate and zoom the model in the built-in 3D viewer.
-
-The model contains the **3D-printed parts**: the base platform, the side and rear motor enclosures, and the propellers (about 35 × 33 × 10 cm). The outer cuboid **frame was built from hollow PVC pipes and elbow joints**, so it isn't part of the CAD file.
 
 ## 🔧 System architecture
 
@@ -96,8 +95,7 @@ $$u(t) = K_p e(t) + K_i \int_0^t e(\tau)\,d\tau + K_d \frac{de(t)}{dt}$$
 ```
 underwater-rov-marine-robotics/
 ├── firmware/rov_esp32s3/rov_esp32s3.ino   # web controller, sensors, thrusters
-├── cad/rov_base_and_enclosures.stl         # 3D-printed parts (PVC pipe frame not included)
-├── docs/images/                           # CAD render and prototype photos
+├── docs/images/                           # CAD renders and prototype photo
 └── README.md
 ```
 
